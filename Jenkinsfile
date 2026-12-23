@@ -1,30 +1,36 @@
+pipeline
+{
+  agent any 
+  
+     stages
+       {
+         stage('Checkout'){
+           steps {
+                   echo 'Downloading the  resources from github'
+                   checkout scm
+               }
+         } 
+           stage('Check java'){
+           steps {
+                   sh 'java --version'
+                   sh  'javac --version'
+               }
+         }
+          stage('Compile java code'){
+           steps {
+                   echo 'Compiling java  hello app'
+                   sh  'javac Hello.java'
+               }
+         }
 
-pipeline {
+          stage('run java code'){
+           steps {
+                   echo 'Executing java  hello app'
+                   sh  'java Hello'
+               }
+           }
+         
+       }
+  
 
-    agent any
-
-    stages {
-
-        stage('Checkout') {
-            steps {
-                echo 'Getting code from GitHub'
-                checkout scm
-            }
-        }
-
-        stage('Compile') {
-            steps {
-                echo 'Compiling Java program'
-                sh 'javac HelloWorld.java'
-            }
-        }
-
-        stage('Build') {
-            steps {
-                echo 'Running Java application'
-                sh 'java HelloWorld'
-            }
-        }
-
-    }
 }
